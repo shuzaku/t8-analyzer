@@ -149,7 +149,7 @@ def save_analysis(
         "MatchType": match_type,
         "MatchId": match_id_bson,
         "match_lookup_found": bool(match_doc),
-        "videoUrl": (video_url.strip() if video_url else None),
+        "videoUrl": (extract_youtube_video_id(video_url.strip()) or video_url.strip() if video_url else None),
         "Detections": detections_list,
         "video_path": video_path_resolved,
         "detector": detector,
